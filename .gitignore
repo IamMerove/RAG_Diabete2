@@ -1,0 +1,47 @@
+# === Environnement et secrets ===
+.env                  # Ta clé Groq (jamais committer !)
+.env.local
+*.env
+
+# === Index LlamaIndex (très lourd, ~400 Mo, à ne pas committer) ===
+index_diabete/
+llama_index/
+storage/
+
+# === Cache HuggingFace (embeddings, très lourd) ===
+embed_cache/
+__pycache__/
+*.pyc
+.caches/
+.huggingface/
+
+# === Fichiers temporaires / VSCode / Windows ===
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
+
+# === Données brutes scrapées (déjà nettoyées dans corpus) ===
+scraped_data.json     # très lourd et pas utile pour les autres
+
+# === Fichiers générés par Ragas (à ne pas committer, on les régénère) ===
+ragas_results.csv
+ragas_results_local.csv
+ragas_results_final.csv
+EVALUATION_RAGAS.csv
+
+# === Ollama / modèles locaux (téléchargés par l'utilisateur) ===
+.ollama/
+
+# === Python cache ===
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+*.pyd
+
+# === Autres ===
+*.tmp
+*.bak
+*.swp
