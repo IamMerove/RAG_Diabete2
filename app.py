@@ -5,6 +5,12 @@ from llama_index.embeddings.huggingface import HuggingFaceEmbedding
 from llama_index.llms.groq import Groq
 from dotenv import load_dotenv
 import os
+import subprocess
+
+if not os.path.exists("index_diabete"):
+    st.info("Première exécution : création de l'index (2 minutes)...")
+    subprocess.run(["python", "build_index.py"])
+    st.success("Index créé !")
 
 load_dotenv()  # Charge ta clé GROQ_API_KEY depuis .env (ou Streamlit secrets)
 
